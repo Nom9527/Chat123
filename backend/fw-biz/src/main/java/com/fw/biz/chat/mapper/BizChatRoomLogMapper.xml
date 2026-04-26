@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fw.biz.chat.dao.BizChatRoomLogMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.fw.biz.chat.entity.BizChatRoomLog">
+        <id column="id" property="id" />
+        <result column="from_user_id" property="fromUserId" />
+        <result column="from_user_name" property="fromUserName" />
+        <result column="from_nickname" property="fromNickname" />
+        <result column="from_group" property="fromGroup" />
+        <result column="content" property="content" />
+        <result column="content_type" property="contentType" />
+        <result column="recover_id" property="recoverId" />
+        <result column="recover_content" property="recoverContent" />
+        <result column="recover_content_type" property="recoverContentType" />
+        <result column="type" property="type" />
+        <result column="deleted" property="deleted" />
+        <result column="create_time" property="createTime" />
+        <result column="group_id" property="groupId" />
+        <result column="width" property="width" />
+        <result column="high" property="high" />
+        <result column="from_user_photo" property="fromUserPhoto" />
+        <result column="sys_info_type" property="sysInfoType" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, from_user_id, from_user_name, from_nickname, from_group, content, content_type, recover_id, recover_content, recover_content_type, type, deleted, create_time, group_id, width, high, from_user_photo, sys_info_type
+    </sql>
+
+</mapper>

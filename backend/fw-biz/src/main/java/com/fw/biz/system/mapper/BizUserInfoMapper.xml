@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fw.biz.system.dao.BizUserInfoMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.fw.biz.system.entity.BizUserInfo">
+        <id column="id" property="id" />
+        <result column="app_name" property="appName" />
+        <result column="user_no" property="userNo" />
+        <result column="user_name" property="userName" />
+        <result column="salt" property="salt" />
+        <result column="phone" property="phone" />
+        <result column="email" property="email" />
+        <result column="password" property="password" />
+        <result column="nick_name" property="nickName" />
+        <result column="photo" property="photo" />
+        <result column="source" property="source" />
+        <result column="birth" property="birth" />
+        <result column="gender" property="gender" />
+        <result column="province" property="province" />
+        <result column="city" property="city" />
+        <result column="signature" property="signature" />
+        <result column="enabled" property="enabled" />
+        <result column="status" property="status" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, app_name, user_no, user_name, salt, phone, email, password, nick_name, photo, source, birth, gender, province, city, signature, enabled, status, create_time, update_time
+    </sql>
+
+</mapper>

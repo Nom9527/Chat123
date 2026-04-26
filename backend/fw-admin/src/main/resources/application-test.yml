@@ -1,0 +1,60 @@
+logging:
+  level:
+    com.alibaba.druid: debug
+spring:
+  datasource:
+    dynamic:
+      druid:
+        initialSize: 5
+        minIdle: 5
+        maxActive: 20
+        maxWait: 60000
+        timeBetweenEvictionRunsMillis: 60000
+        minEvictableIdleTimeMillis: 300000
+        validationQuery: SELECT 1
+        testWhileIdle: true
+        testOnBorrow: false
+        testOnReturn: false
+        poolPreparedStatements: true
+        keepAlive: true
+        maxPoolPreparedStatementPerConnectionSize: 20
+        useGlobalDataSourceStat: true
+        filters: stat,slf4j
+        connection-properties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=10;druid.stat.logSlowSql=true
+      primary: master
+      strict: false
+      datasource:
+        master:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          url: jdbc:mysql://192.168.1.2:3306/chat-room?autoReconnect=true&useSSL=false
+          username: root
+          password: root1993
+          type: com.alibaba.druid.pool.DruidDataSource
+#        slave:
+#          driver-class-name: com.mysql.cj.jdbc.Driver
+#          url: jdbc:mysql://gz-cdb-lrq.sql.tencentcdb.com:63199/chat_room?autoReconnect=true&useSSL=false
+#          username: root
+#          password: VDzf45gjL$aWqryXJxRe!
+#          type: com.alibaba.druid.pool.DruidDataSource
+  data:
+    redis:
+      host: 192.168.1.1
+      port: 6379
+      password: root123
+      database: 0
+      lettuce:
+        pool:
+          enabled: true
+  redis:
+    key-prefix: chat
+
+oss:
+  cos:
+    key: ${TENCENT_SECRET_ID:your_secret_id_here}
+    secret: ${TENCENT_SECRET_KEY:your_secret_key_here}
+    upload-point: ${TENCENT_SECRET_KEY:your_secret_key_here}
+    down-point: ${TENCENT_SECRET_KEY:your_secret_key_here}
+    domain:
+    root: front/
+    bucket: chat-gz-007
+    region: ap-guang

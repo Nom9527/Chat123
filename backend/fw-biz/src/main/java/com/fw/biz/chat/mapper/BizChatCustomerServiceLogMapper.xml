@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fw.biz.chat.dao.BizChatCustomerServiceLogMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.fw.biz.chat.entity.BizChatCustomerServiceLog">
+        <id column="id" property="id" />
+        <result column="cs_id" property="csId" />
+        <result column="user_id" property="userId" />
+        <result column="message_type" property="messageType" />
+        <result column="content" property="content" />
+        <result column="from_user_id" property="fromUserId" />
+        <result column="from_user_name" property="fromUserName" />
+        <result column="from_nickname" property="fromNickname" />
+        <result column="from_user_photo" property="fromUserPhoto" />
+        <result column="create_time" property="createTime" />
+        <result column="to_user_id" property="toUserId" />
+        <result column="to_user_name" property="toUserName" />
+        <result column="to_nickname" property="toNickname" />
+        <result column="to_user_photo" property="toUserPhoto" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, cs_id, user_id, message_type, content, from_user_id, from_user_name, from_nickname, from_user_photo, create_time, to_user_id, to_user_name, to_nickname, to_user_photo
+    </sql>
+
+</mapper>

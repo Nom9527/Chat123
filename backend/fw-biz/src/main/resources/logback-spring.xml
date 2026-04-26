@@ -1,0 +1,85 @@
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <property name="PATTERN_DEFAULT"
+              value="%d{yy-MM-dd HH:mm:ss.SSS}|%level [%thread{20}] %X{_XY_GLOBAL_MSG_ID}@%X{URL}|%logger{39}|%m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}"/>
+    <property name="LOG_HOME" value="./logs"/>
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern>
+                %d{yy-MM-dd HH:mm:ss.SSS}|%highlight(%level [%thread{20}]) %X{_XY_GLOBAL_MSG_ID}@%X{URL}|%boldGreen(%logger{39})|%m%n%wEx
+            </pattern>
+        </encoder>
+    </appender>
+
+    <appender name="INFO" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/info.log</file>
+        <encoder>
+            <pattern>${PATTERN_DEFAULT}</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- 设置日志文件名，每天生成一个新的日志文件 -->
+            <fileNamePattern>${LOG_HOME}/%d{yyyy-MM-dd}/info-%d{yyyy-MM-dd}-%i.log</fileNamePattern>
+            <!-- 设置日志文件最大大小为500MB -->
+            <maxFileSize>500MB</maxFileSize>
+            <!-- 最多保留7天的日志 -->
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <appender name="ERROR" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/error.log</file>
+        <encoder>
+            <pattern>${PATTERN_DEFAULT}</pattern>
+        </encoder>
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>ERROR</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- 设置日志文件名，每天生成一个新的日志文件 -->
+            <fileNamePattern>${LOG_HOME}/%d{yyyy-MM-dd}/error-%d{yyyy-MM-dd}-%i.log</fileNamePattern>
+            <!-- 设置日志文件最大大小为500MB -->
+            <maxFileSize>500MB</maxFileSize>
+            <!-- 最多保留7天的日志 -->
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <!-- //todo 慢SQL没有打印 看起来配置有些问题 -->
+    <appender name="SLOW_SQL" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/slow_sql.log</file>
+        <encoder>
+            <pattern>${PATTERN_DEFAULT}</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- 设置日志文件名，每天生成一个新的日志文件 -->
+            <fileNamePattern>${LOG_HOME}/%d{yyyy-MM-dd}/slow_sql-%d{yyyy-MM-dd}-%i.log</fileNamePattern>
+            <!-- 设置日志文件最大大小为500MB -->
+            <maxFileSize>500MB</maxFileSize>
+            <!-- 最多保留7天的日志 -->
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+    </appender>
+
+    <!--druid相关logger-->
+    <logger name="com.alibaba.druid.filter.stat.StatFilter" additivity="false">
+        <appender-ref ref="STDOUT"/>
+        <appender-ref ref="SLOW_SQL"/>
+    </logger>
+
+    <!-- 异步写入日志，提升性能 -->
+    <appender name="ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+        <!-- 不丢失日志。默认的，如果队列的 80% 已满,则会丢弃 TRACT、DEBUG、INFO 级别的日志 -->
+        <discardingThreshold>0</discardingThreshold>
+        <!-- 更改默认的队列的深度，该值会影响性能。默认值为 256 -->
+        <queueSize>256</queueSize>
+        <appender-ref ref="INFO"/>
+        <appender-ref ref="ERROR"/>
+    </appender>
+
+    <root level="info">
+        <appender-ref ref="STDOUT"/>
+        <appender-ref ref="ASYNC"/>
+    </root>
+</configuration>

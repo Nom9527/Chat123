@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fw.admin.chat.dao.BizChatRoomOperatorLogMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.fw.admin.chat.entity.BizChatRoomOperatorLog">
+        <id column="id" property="id" />
+        <result column="user_id" property="userId" />
+        <result column="user_name" property="userName" />
+        <result column="nickname" property="nickname" />
+        <result column="chat_type" property="chatType" />
+        <result column="type" property="type" />
+        <result column="operator_content" property="operatorContent" />
+        <result column="title_id" property="titleId" />
+        <result column="content" property="content" />
+        <result column="content_type" property="contentType" />
+        <result column="operator_id" property="operatorId" />
+        <result column="operator_name" property="operatorName" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, user_id, user_name, nickname, chat_type, type, operator_content, title_id, content, content_type, operator_id, operator_name, create_time
+    </sql>
+
+</mapper>

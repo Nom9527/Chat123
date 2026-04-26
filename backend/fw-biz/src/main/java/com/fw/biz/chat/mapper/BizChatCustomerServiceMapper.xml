@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fw.biz.chat.dao.BizChatCustomerServiceMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.fw.biz.chat.entity.BizChatCustomerService">
+        <id column="id" property="id" />
+        <result column="cs_id" property="csId" />
+        <result column="user_id" property="userId" />
+        <result column="last_message_type" property="lastMessageType" />
+        <result column="last_content" property="lastContent" />
+        <result column="from_user_id" property="fromUserId" />
+        <result column="from_user_name" property="fromUserName" />
+        <result column="from_nickname" property="fromNickname" />
+        <result column="from_user_photo" property="fromUserPhoto" />
+        <result column="last_msg_time" property="lastMsgTime" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, cs_id, user_id, last_message_type, last_content, from_user_id, from_user_name, from_nickname, from_user_photo, last_msg_time, create_time
+    </sql>
+
+</mapper>

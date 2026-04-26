@@ -1,0 +1,64 @@
+spring:
+  profiles:
+    active: test
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.web.SpringDataWebAutoConfiguration
+      - org.springframework.cloud.commons.config.CommonsConfigAutoConfiguration
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  jackson:
+    serialization:
+      write-dates-as-timestamps: true
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+fw:
+  security:
+    mock-enable: true
+  web:
+    admin-api:
+      prefix: /
+      show-log: true
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: '后台-系统api'
+      paths-to-match: '/**'
+      packages-to-scan:
+        - com.fw.admin
+#    - group: '前端-业务api'
+#      paths-to-match: '/**'
+#      packages-to-scan:
+#        - com.fw.biz
+knife4j:
+  enable: true
+  setting:
+    footer-custom-content: xx
+    enable-footer-custom: true
+  doc:
+    title: api文档
+    description: "api文档"
+    concat: xx
+    version: v1.0
+mybatis-plus:
+  mapper-locations: classpath*:com/fw/**/mapper/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+server:
+  port: 23080
+  servlet:
+    context-path: /admin
+mybatis-plus-join:
+  banner: false

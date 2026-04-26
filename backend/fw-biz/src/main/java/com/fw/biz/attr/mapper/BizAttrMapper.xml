@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fw.biz.attr.dao.BizAttrMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.fw.biz.attr.entity.BizAttr">
+        <id column="id" property="id" />
+        <result column="original_id" property="originalId" />
+        <result column="original_type" property="originalType" />
+        <result column="type" property="type" />
+        <result column="object_id" property="objectId" />
+        <result column="thumbnail" property="thumbnail" />
+        <result column="width" property="width" />
+        <result column="high" property="high" />
+        <result column="img_md5" property="imgMd5" />
+        <result column="status" property="status" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, original_id, original_type, type, object_id, thumbnail, width, high, img_md5, status, create_time, update_time
+    </sql>
+
+</mapper>
